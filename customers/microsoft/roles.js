@@ -6,15 +6,15 @@ export default {
       {
         name: "Define marketing strategy ambition & priorities",
         generalPrompts: [
-          "Summarize [BRAND]'s top market, customer, and growth signals from the past 12 months that should inform our marketing strategy ambition.",
-          "Where is [BRAND] over- or under-investing across channels relative to impact?",
-          "Identify the 3 biggest strategic risks and 3 biggest opportunities for [BRAND]'s marketing strategy this year.",
+          "Summarize Azure's top market, customer, and growth signals from the past 12 months that should inform our marketing strategy ambition.",
+          "Where is Azure over- or under-investing across channels relative to impact?",
+          "Identify the 3 biggest strategic risks and 3 biggest opportunities for Azure's marketing strategy this year.",
           "What market, customer, and growth signals should most influence marketing strategy ambition setting?",
-          "Where is [BRAND] over- or under-investing relative to impact?"
+          "Where is Azure over- or under-investing relative to impact?"
         ],
         trackPrompts: [
           "What market signals from Awareness, Search Analytics, and Earned Engagement should shape marketing strategy ambition for the next cycle?",
-          "Where is [BRAND] over- or under-investing based on Paid Media Index vs Impact metrics?",
+          "Where is Azure over- or under-investing based on Paid Media Index vs Impact metrics?",
           "Which themes show the strongest combination of Brand Theme Distinction and Growth Indicators?",
           "What strategic risks are visible based on declining Message Alignment or Trust?",
           "What assumptions should be pressure-tested early using BlueOcean data?"
@@ -23,8 +23,8 @@ export default {
       {
         name: "Drive cross-functional alignment",
         generalPrompts: [
-          "Create an executive-ready summary of how [BRAND]'s campaigns, channels, and messages are working together today.",
-          "Which parts of [BRAND]'s customer journey are strongest vs weakest?",
+          "Create an executive-ready summary of how Azure's campaigns, channels, and messages are working together today.",
+          "Which parts of Azure's customer journey are strongest vs weakest?",
           "What tradeoffs should the V-team consider if we need to reallocate budget mid-year?",
           "How aligned are campaigns, channels, and messaging across teams today?",
           "Where are cross-functional handoffs breaking down?"
@@ -40,7 +40,7 @@ export default {
       {
         name: "Lead ROB & iteration",
         generalPrompts: [
-          "What has meaningfully changed in [BRAND]'s performance since last quarter that should trigger marketing strategy updates?",
+          "What has meaningfully changed in Azure's performance since last quarter that should trigger marketing strategy updates?",
           "What early warning signs exist that could derail our marketing strategy goals?",
           "What should we double down on or deprioritize in the next ROB cycle?",
           "What has materially changed since the last ROB review?",
@@ -63,14 +63,14 @@ export default {
       {
         name: "Design campaign strategy",
         generalPrompts: [
-          "Which audience segments and themes are currently driving the strongest engagement and traffic for [BRAND]?",
-          "How do [BRAND]'s campaign themes perform differently across Paid, Owned, and Earned channels over the last 6 months?",
-          "Which funnel stage is most underperforming for [BRAND] based on awareness, engagement, and website behavior?",
+          "Which audience segments and themes are currently driving the strongest engagement and traffic for Azure?",
+          "How do Azure's campaign themes perform differently across Paid, Owned, and Earned channels over the last 6 months?",
+          "Which funnel stage is most underperforming for Azure based on awareness, engagement, and website behavior?",
           "Which audience segments show the highest engagement potential for upcoming campaigns?",
           "What historical campaign themes have driven the strongest performance?"
         ],
         trackPrompts: [
-          "For the past 12 months, which channels drove the strongest lift in Awareness, Website Traffic, and Earned Engagement for [BRAND]?",
+          "For the past 12 months, which channels drove the strongest lift in Awareness, Website Traffic, and Earned Engagement for Azure?",
           "Compare Paid Media Index vs Owned Media Index across recent campaigns. Where has each channel been most effective by funnel stage?",
           "Which messaging themes show the highest Brand Theme Distinction and Post Engagement Rate over the last 2 quarters?",
           "How do competitors' campaigns outperform on Awareness or Distinctiveness based on the last quarter's data?",
@@ -80,7 +80,7 @@ export default {
       {
         name: "Optimize in-flight campaigns",
         generalPrompts: [
-          "What campaign performance trends stand out for [BRAND] in the past 30\u201360 days?",
+          "What campaign performance trends stand out for Azure in the past 30\u201360 days?",
           "Which channels or messages are showing diminishing returns and why?",
           "What optimizations should we test next to improve engagement or conversion?",
           "Which campaign elements are underperforming relative to benchmarks?",
@@ -120,11 +120,11 @@ export default {
       {
         name: "Measure impact",
         generalPrompts: [
-          "Which KPIs best reflect business impact for [BRAND]'s marketing efforts this year?",
+          "Which KPIs best reflect business impact for Azure's marketing efforts this year?",
           "How do channel investments correlate with engagement, traffic, and revenue signals?",
           "What performance trends matter vs what's noise?",
           "Which marketing metrics show the strongest correlation with business outcomes over the last two quarters?",
-          "Break down [BRAND]'s performance by funnel stage and identify where impact is weakest."
+          "Break down Azure's performance by funnel stage and identify where impact is weakest."
         ],
         trackPrompts: [
           "Which Indexed metrics (Awareness, Earned Engagement, Website Traffic, Trust) show the strongest correlation with Growth Indicators over the past year?",
@@ -177,14 +177,14 @@ export default {
       {
         name: "Own messaging",
         generalPrompts: [
-          "How effectively does [BRAND]'s messaging communicate product value across channels?",
+          "How effectively does Azure's messaging communicate product value across channels?",
           "Which value propositions resonate most with audiences?",
           "Where is messaging misaligned or unclear?",
-          "How clearly does [BRAND]'s messaging communicate value across channels?",
+          "How clearly does Azure's messaging communicate value across channels?",
           "Which value propositions resonate most with target audiences?"
         ],
         trackPrompts: [
-          "How does [BRAND]'s messaging perform based on Brand Theme Distinction, Brand Personality Distinction, and Message Consistency?",
+          "How does Azure's messaging perform based on Brand Theme Distinction, Brand Personality Distinction, and Message Consistency?",
           "Which product or solution themes drive the strongest Post Engagement Rate?",
           "Where does Message Alignment break down across channels?",
           "How does messaging consistency impact Website Engagement and Trust?",
@@ -234,8 +234,8 @@ export default {
       {
         name: "Build content strategy",
         generalPrompts: [
-          "Which content themes are driving the strongest engagement and sentiment for [BRAND]?",
-          "How consistent is [BRAND]'s messaging across web, social, and paid channels?",
+          "Which content themes are driving the strongest engagement and sentiment for Azure?",
+          "How consistent is Azure's messaging across web, social, and paid channels?",
           "Which themes are underutilized relative to audience interest?",
           "Which content themes drive the highest engagement and sentiment?",
           "How does content performance vary by audience or persona?"
@@ -245,7 +245,7 @@ export default {
           "How does Brand Theme Distinction vary by content theme, and which themes underperform?",
           "Compare Organic Social Engagement to Website Engagement to identify content that drives deeper consumption.",
           "Which platforms (LinkedIn, YouTube, X, Instagram) contribute most to Earned Engagement for priority themes?",
-          "Based on competitor content, where does [BRAND] lack differentiation on Audience Theme Distinction?"
+          "Based on competitor content, where does Azure lack differentiation on Audience Theme Distinction?"
         ]
       },
       {
@@ -268,14 +268,14 @@ export default {
       {
         name: "Ensure alignment",
         generalPrompts: [
-          "Where does [BRAND]'s content diverge from its core narrative or positioning?",
+          "Where does Azure's content diverge from its core narrative or positioning?",
           "How does content performance differ across audiences or industries?",
           "What content gaps exist for upcoming campaigns?",
           "Where is messaging inconsistent across channels?",
           "How well does content reflect current positioning?"
         ],
         trackPrompts: [
-          "How consistent is [BRAND]'s messaging across web and social based on Brand Theme Consistency and Brand Personality Consistency?",
+          "How consistent is Azure's messaging across web and social based on Brand Theme Consistency and Brand Personality Consistency?",
           "Where does Message Alignment break down between high-volume and high-sentiment themes?",
           "Which content pieces score high on engagement but low on Brand Distinctiveness, indicating dilution risk?",
           "How has Message Timing (Social Posting Consistency) impacted engagement trends this quarter?",
@@ -291,7 +291,7 @@ export default {
       {
         name: "Allocate budget",
         generalPrompts: [
-          "Which paid channels are delivering the highest impact relative to spend for [BRAND]?",
+          "Which paid channels are delivering the highest impact relative to spend for Azure?",
           "Where are we overspending with limited return?",
           "How should budget shift across channels next quarter?",
           "Which paid channels deliver the highest impact relative to spend?",
@@ -348,7 +348,7 @@ export default {
       {
         name: "Optimize owned channels",
         generalPrompts: [
-          "How is [BRAND]'s website performing relative to engagement and conversion goals?",
+          "How is Azure's website performing relative to engagement and conversion goals?",
           "Which owned content drives the most traffic and engagement?",
           "Where are users dropping off in the owned experience?",
           "How effective is email performance compared to benchmarks?",
@@ -462,16 +462,16 @@ export default {
       {
         name: "Strategic oversight",
         generalPrompts: [
-          "Give me a high-level health check of [BRAND]'s marketing performance this year.",
+          "Give me a high-level health check of Azure's marketing performance this year.",
           "What strategic bets are paying off vs underperforming?",
           "What should leadership be most concerned about?",
-          "What is the overall health of [BRAND]'s marketing and demand efforts this quarter?",
+          "What is the overall health of Azure's marketing and demand efforts this quarter?",
           "What strategic bets are clearly paying off vs underperforming?"
         ],
         trackPrompts: [
-          "Give a quarterly health summary for [BRAND] using BlueOcean Index, Awareness, Earned Engagement, Website Traffic, and Trust.",
+          "Give a quarterly health summary for Azure using BlueOcean Index, Awareness, Earned Engagement, Website Traffic, and Trust.",
           "Which changes in Brand Distinctiveness and Message Consistency most strongly explain performance shifts this quarter?",
-          "How does [BRAND]'s performance compare to competitors across Awareness, Distinctiveness, and Trust over the last 90 days?",
+          "How does Azure's performance compare to competitors across Awareness, Distinctiveness, and Trust over the last 90 days?",
           "What early warning signals appear in Search Analytics, Social Engagement, or Sentiment that leadership should monitor?",
           "Which BlueOcean metrics matter most for evaluating long-term brand health vs short-term performance?"
         ]
@@ -496,10 +496,10 @@ export default {
       {
         name: "Storytelling",
         generalPrompts: [
-          "Summarize [BRAND]'s marketing story for executive or board audiences.",
+          "Summarize Azure's marketing story for executive or board audiences.",
           "What proof points demonstrate impact?",
           "What narrative should guide the next planning cycle?",
-          "What is the clearest narrative explaining [BRAND]'s performance this quarter?",
+          "What is the clearest narrative explaining Azure's performance this quarter?",
           "What proof points best demonstrate impact to senior stakeholders?"
         ],
         trackPrompts: [
@@ -576,14 +576,14 @@ export default {
       {
         name: "Surface insights",
         generalPrompts: [
-          "What customer and market signals should inform [BRAND]'s strategy?",
-          "Where do customer perceptions differ from [BRAND]'s intended positioning?",
-          "What emerging trends should [BRAND] respond to?",
+          "What customer and market signals should inform Azure's strategy?",
+          "Where do customer perceptions differ from Azure's intended positioning?",
+          "What emerging trends should Azure respond to?",
           "What are the most important customer insights from the last quarter?",
           "How do customer needs vary by segment or persona?"
         ],
         trackPrompts: [
-          "What does Audience Review Sentiment and News Sentiment reveal about customer perception of [BRAND]?",
+          "What does Audience Review Sentiment and News Sentiment reveal about customer perception of Azure?",
           "How does customer sentiment differ across product lines or solutions based on Review Sentiment?",
           "What Search Analytics trends suggest shifts in customer intent or interest?",
           "Which competitor themes are gaining traction based on Audience Theme Distinction?",
@@ -593,15 +593,15 @@ export default {
       {
         name: "Validate positioning",
         generalPrompts: [
-          "How well does [BRAND]'s positioning resonate with target audiences?",
+          "How well does Azure's positioning resonate with target audiences?",
           "Where is positioning weak or undifferentiated?",
-          "What competitive threats exist to [BRAND]'s positioning?",
-          "How do customers perceive [BRAND] vs competitors?",
+          "What competitive threats exist to Azure's positioning?",
+          "How do customers perceive Azure vs competitors?",
           "What positioning adjustments would strengthen market position?"
         ],
         trackPrompts: [
           "How does Brand Theme Distinction and Brand Personality Distinction compare to competitors?",
-          "Where does [BRAND]'s positioning show weakness based on Audience Theme Distinction?",
+          "Where does Azure's positioning show weakness based on Audience Theme Distinction?",
           "What Message Alignment gaps indicate positioning inconsistency?",
           "How has Trust score changed relative to positioning shifts?",
           "What positioning validation should inform the next messaging update?"
@@ -610,7 +610,7 @@ export default {
       {
         name: "Inform strategy",
         generalPrompts: [
-          "What research insights should shape [BRAND]'s go-to-market strategy?",
+          "What research insights should shape Azure's go-to-market strategy?",
           "Where do market opportunities exist based on customer research?",
           "What strategic risks are visible from market intelligence?",
           "How should customer insights influence product and marketing priorities?",
@@ -633,7 +633,7 @@ export default {
       {
         name: "Map customer journey",
         generalPrompts: [
-          "How does [BRAND]'s customer journey perform across digital touchpoints?",
+          "How does Azure's customer journey perform across digital touchpoints?",
           "Where are the biggest friction points in the customer experience?",
           "How do different customer segments experience the journey differently?",
           "What journey stages show the highest drop-off?",
@@ -651,7 +651,7 @@ export default {
         name: "Optimize digital experience",
         generalPrompts: [
           "What digital experience improvements would have the highest impact?",
-          "How does [BRAND]'s digital experience compare to competitors?",
+          "How does Azure's digital experience compare to competitors?",
           "Where are UX or content gaps affecting engagement?",
           "What A/B tests should be prioritized?",
           "How can personalization improve the digital experience?"
@@ -667,7 +667,7 @@ export default {
       {
         name: "Drive engagement",
         generalPrompts: [
-          "How can [BRAND] increase engagement across digital channels?",
+          "How can Azure increase engagement across digital channels?",
           "What content or features drive the highest engagement?",
           "Where are engagement opportunities being missed?",
           "How do engagement patterns differ by channel or segment?",
@@ -747,7 +747,7 @@ export default {
       {
         name: "Plan events",
         generalPrompts: [
-          "What event strategy would best support [BRAND]'s marketing strategy goals?",
+          "What event strategy would best support Azure's marketing strategy goals?",
           "Which event types drive the highest engagement and ROI?",
           "How should events be integrated with other marketing channels?",
           "What event themes resonate most with target audiences?",
@@ -804,8 +804,8 @@ export default {
       {
         name: "Develop industry strategy",
         generalPrompts: [
-          "Which industries show the strongest growth potential for [BRAND]?",
-          "How does [BRAND]'s positioning vary by industry vertical?",
+          "Which industries show the strongest growth potential for Azure?",
+          "How does Azure's positioning vary by industry vertical?",
           "What industry-specific messaging resonates most?",
           "Where are industry marketing gaps affecting pipeline?",
           "What industry trends should inform strategy?"
@@ -861,14 +861,14 @@ export default {
       {
         name: "Manage media relations",
         generalPrompts: [
-          "How is [BRAND] being covered in earned media?",
+          "How is Azure being covered in earned media?",
           "What media opportunities should be prioritized?",
           "How does media coverage compare to competitors?",
           "What messaging resonates most with media?",
           "Where are media relations gaps affecting awareness?"
         ],
         trackPrompts: [
-          "How does News Sentiment trend over time for [BRAND] vs competitors?",
+          "How does News Sentiment trend over time for Azure vs competitors?",
           "Which media themes drive the highest Earned Engagement?",
           "How does media coverage correlate with changes in Awareness and Trust?",
           "What media topics show the strongest positive vs negative sentiment?",
@@ -878,7 +878,7 @@ export default {
       {
         name: "Develop communications",
         generalPrompts: [
-          "What communications strategy would best support [BRAND]'s goals?",
+          "What communications strategy would best support Azure's goals?",
           "How should key messages be adapted for different audiences?",
           "What communications gaps need to be addressed?",
           "How can communications better support marketing strategy objectives?",
@@ -918,7 +918,7 @@ export default {
       {
         name: "Develop partner strategy",
         generalPrompts: [
-          "Which partners are most important to [BRAND]'s growth?",
+          "Which partners are most important to Azure's growth?",
           "How should partner marketing be prioritized?",
           "What partner opportunities are being missed?",
           "How do partner programs perform relative to investment?",
@@ -975,7 +975,7 @@ export default {
       {
         name: "Define segment strategy",
         generalPrompts: [
-          "Which customer segments offer the highest growth potential for [BRAND]?",
+          "Which customer segments offer the highest growth potential for Azure?",
           "How should segment priorities be determined?",
           "What segment-specific strategies would improve performance?",
           "Where are segment marketing gaps affecting results?",
@@ -1052,7 +1052,7 @@ export default {
           "How can marketing better support customer retention and expansion?",
           "What content and messaging resonates with existing customers?",
           "Where are customer marketing gaps affecting retention?",
-          "How do customers perceive [BRAND] post-sale?",
+          "How do customers perceive Azure post-sale?",
           "What customer success opportunities is marketing missing?"
         ],
         trackPrompts: [
@@ -1089,14 +1089,14 @@ export default {
       {
         name: "Conduct competitive analysis",
         generalPrompts: [
-          "What are the key competitive threats to [BRAND] in the cloud/AI market right now?",
-          "How does [BRAND]'s messaging compare to top competitors across key themes?",
+          "What are the key competitive threats to Azure in the cloud/AI market right now?",
+          "How does Azure's messaging compare to top competitors across key themes?",
           "Which competitors are gaining or losing share of voice in our category?",
-          "What positioning gaps exist that [BRAND] could own?",
+          "What positioning gaps exist that Azure could own?",
           "Summarize competitive movements over the past quarter that should inform our strategy."
         ],
         trackPrompts: [
-          "Compare [BRAND]'s Awareness Index and Brand Distinctiveness to top 3 competitors over the past 6 months.",
+          "Compare Azure's Awareness Index and Brand Distinctiveness to top 3 competitors over the past 6 months.",
           "Which competitors are outperforming on Message Alignment or Trust metrics?",
           "What themes show the highest competitive differentiation opportunity based on Brand Theme Distinction?",
           "How has competitor Share of Voice shifted in Paid, Owned, and Earned channels?",
@@ -1249,6 +1249,52 @@ export default {
           "Which competitor weaknesses are most actionable for sales based on Track metrics?",
           "How does our Awareness compare to competitors in key segments?",
           "What Earned Engagement proof points demonstrate customer validation?"
+        ]
+      }
+    ]
+  },
+  "Project 1212": {
+    emoji: "🔬",
+    description: "Azure competitive intelligence prompts designed for the Project 1212 pilot",
+    jobs: [
+      {
+        name: "Competitive Positioning",
+        generalPrompts: [],
+        trackPrompts: [
+          "Evaluate how AWS and GCP are positioning their cloud + AI platforms to enterprise TDMs across paid media, organic content, product messaging, and event narratives. Compare against Azure's current 'Intelligent Cloud Platform' positioning.",
+          "Produce a competitive positioning map for the 'Migrate & Modernize Your Estate' solution play: what claims are AWS and GCP making? Where is Azure differentiated? Where are competitors silent?",
+          "Analyze how AWS and GCP are targeting BDMs with industry-specific messaging in financial services, healthcare, and manufacturing. Identify where Azure's industry relevance narrative can be sharpened.",
+          "Run a side-by-side comparison across three Azure Conversation pillars (AI platform, trusted cloud, innovation at scale) vs. equivalent AWS/GCP narratives. Identify where Azure's messaging is unique, commoditized, or losing ground."
+        ]
+      },
+      {
+        name: "White Space Discovery",
+        generalPrompts: [],
+        trackPrompts: [
+          "Analyze the 'Innovate with Azure AI Apps and Agents' solution play: where are AWS and GCP investing messaging heavily, and where are content territories that neither competitor is addressing? Identify 3–5 specific angles Azure could own.",
+          "Surface audience-specific white space for the SMB/e-Commerce segment: what topics and concerns are underserved by all three cloud providers? What content would drive new customer acquisition for Azure in this segment?",
+          "Map the content landscape for 'responsible AI' and 'security and trust' messaging. Where is Azure's 'build trust with end-to-end security and responsible AI' narrative differentiated vs. AWS and GCP? Where is it underdeveloped?",
+          "Run a channel-specific gap analysis: across paid search, paid social, organic content, and event messaging, where are competitors absent or weak for specific solution plays? Identify opportunities for the foundational marketing engine."
+        ]
+      },
+      {
+        name: "Audience-Tailored Messaging",
+        generalPrompts: [],
+        trackPrompts: [
+          "Generate differentiated messaging for the Azure AI platform story targeted at two distinct audiences: (a) enterprise CTO/CIOs and (b) developers/IT Pros. Each should have distinct value propositions, proof points, and tone — tested against AWS and GCP.",
+          "Recommend a content strategy for winning developer mindshare on the 'Innovate with Azure AI Apps and Agents' play. What topics, formats, and channels should Azure prioritize? How should messaging differ between acquisition vs. re-engagement (per MCEM)?",
+          "Create BDM-specific messaging for three industries (financial services, healthcare, manufacturing). Each should include competitive positioning vs. AWS and GCP's industry narratives.",
+          "Evaluate Azure's current ABM solution play messaging for the 'Migrate & Modernize' play and recommend refinements based on competitive analysis. Are Azure's claims differentiated? Where is messaging commoditized vs. AWS and GCP?"
+        ]
+      },
+      {
+        name: "Speed-to-Insight",
+        generalPrompts: [],
+        trackPrompts: [
+          "TIMED EXERCISE: Select a real competitive research request that recently took the team weeks. Run the identical brief through Spark. Record wall-clock time from prompt to usable deliverable. Have the PMM who owned the original request evaluate quality parity.",
+          "SPRINT SCENARIO: 'We need a competitive positioning brief for the Azure AI Foundry monthly moment launching in 48 hours. How does our messaging compare to AWS Bedrock and GCP Vertex AI?' Measure ability to deliver under time pressure.",
+          "REFRESH SCENARIO: Take a competitive analysis Spark produced early in the pilot and ask for an updated version. Measure time to refresh and assess whether the update captures genuinely new competitive developments.",
+          "MULTI-STEP WORKFLOW: Run a complete end-to-end sequence — competitive landscape (UC1) → white space identification (UC2) → audience-tailored messaging (UC3). Track cumulative time and evaluate whether outputs build on each other coherently."
         ]
       }
     ]

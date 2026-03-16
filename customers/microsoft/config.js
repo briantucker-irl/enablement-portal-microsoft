@@ -4,7 +4,7 @@ export default {
   subtitle: 'Enablement Program',
   description: 'A bespoke, iterative enablement platform built to support the Azure pilot and beyond',
   stats: {
-    roles: 22,
-    prompts: '590+'
+    roles: 23,
+    prompts: '606+'
   }
 };
