@@ -3,6 +3,7 @@ import './index.css';
 import supabase from './supabaseClient.js';
 import BlueOceanHelpCenter from './HelpCenter.jsx';
 import PromptBuilder from './PromptBuilder.jsx';
+import LibraryBrowser from './LibraryBrowser.jsx';
 
 import awsConfig from '../customers/aws/config.js';
 import awsRoles from '../customers/aws/roles.js';
@@ -594,7 +595,9 @@ function Portal() {
   const roleGroups = [...new Set(roleKeys.map((k) => ROLES_DATA[k].group || ''))];
   const currentRole = selectedRole ? ROLES_DATA[selectedRole] : null;
   const showBuilder = Boolean(config.promptBuilder && currentRole?.builder && activeJob === 'builder');
-  const currentJob = showBuilder ? null : currentRole?.jobs[activeJob];
+  const showBrowse = Boolean(config.promptBuilder && activeJob === 'browse');
+  const showTabs = Boolean(config.promptBuilder && currentRole?.builder);
+  const currentJob = showBuilder || showBrowse ? null : currentRole?.jobs[activeJob];
 
   const handleCopy = (prompt) => {
     navigator.clipboard.writeText(prompt);
@@ -1235,26 +1238,37 @@ function Portal() {
               </div>
             </div>
 
+            {showTabs && (
+              <div className="bg-white border-b border-gray-200">
+                <div className="max-w-6xl mx-auto px-6 flex gap-2" role="tablist">
+                  {[
+                    { id: 'builder', label: 'Prompt Builder', active: showBuilder, onClick: () => setActiveJob('builder') },
+                    { id: 'role', label: `${selectedRole} prompts`, active: !showBuilder && !showBrowse, onClick: () => setActiveJob(0) },
+                    { id: 'browse', label: 'Browse all prompts', active: showBrowse, onClick: () => setActiveJob('browse') },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      role="tab"
+                      aria-selected={tab.active}
+                      onClick={tab.onClick}
+                      className="px-4 py-3 text-sm font-medium border-b-2 transition-colors"
+                      style={{
+                        color: tab.active ? '#4B9FE1' : '#1B2559',
+                        borderColor: tab.active ? '#4B9FE1' : 'transparent'
+                      }}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="max-w-6xl mx-auto px-6 py-8">
               <div className="flex gap-8">
+                {!showBuilder && !showBrowse && (
                 <div className="w-64 shrink-0">
                   <div className="sticky top-8">
-                    {config.promptBuilder && currentRole.builder && (
-                      <button
-                        onClick={() => setActiveJob('builder')}
-                        className={`w-full text-left px-4 py-3 rounded-lg transition-all mb-6 border ${
-                          showBuilder ? 'bg-blue-50 border-blue-200' : 'bg-white border-gray-200 hover:border-blue-300'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2">
-                          <SparkIcon className="w-4 h-4" />
-                          <span className="text-sm font-medium" style={{ color: showBuilder ? '#4B9FE1' : '#1B2559' }}>
-                            Prompt Builder
-                          </span>
-                        </span>
-                        <span className="text-xs text-gray-400">Build your own prompt</span>
-                      </button>
-                    )}
                     <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Workflows</h3>
                     <div className="space-y-1">
                       {currentRole.jobs.map((job, idx) => (
@@ -1295,10 +1309,13 @@ function Portal() {
                     </div>
                   </div>
                 </div>
+                )}
 
                 <div className="flex-1">
                   {showBuilder ? (
                     <PromptBuilder roleName={selectedRole} builder={currentRole.builder} brand={config.title} />
+                  ) : showBrowse ? (
+                    <LibraryBrowser roles={ROLES_DATA} currentRole={selectedRole} />
                   ) : (
                   <>
                   <div className="mb-6">
