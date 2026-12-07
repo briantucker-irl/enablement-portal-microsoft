@@ -2,11 +2,11 @@ export default {
   id: 'hpe',
   title: 'HPE',
   subtitle: 'Enablement Portal',
-  description: 'Onboarding training, team-based Spark™ prompts, a prompt builder, and resources to help HPE teams get the most out of the BlueOcean Platform',
+  description: 'Onboarding training, team and role-based Spark™ prompts, a prompt builder, and resources to help HPE teams get the most out of the BlueOcean Platform',
   promptBuilder: true,
-  roleLabel: 'Team',
+  roleLabel: 'Team or Role',
   stats: {
-    roles: 4,
-    prompts: '21'
+    roles: 23,
+    prompts: '590+'
   }
 };
