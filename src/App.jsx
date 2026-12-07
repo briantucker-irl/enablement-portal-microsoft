@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import './index.css';
 import supabase from './supabaseClient.js';
 import BlueOceanHelpCenter from './HelpCenter.jsx';
+import PromptBuilder from './PromptBuilder.jsx';
 
 import awsConfig from '../customers/aws/config.js';
 import awsRoles from '../customers/aws/roles.js';
@@ -11,6 +12,8 @@ import genericConfig from '../customers/generic/config.js';
 import genericRoles from '../customers/generic/roles.js';
 import eplanRittalConfig from '../customers/eplan-rittal/config.js';
 import eplanRittalRoles from '../customers/eplan-rittal/roles.js';
+import hpeConfig from '../customers/hpe/config.js';
+import hpeRoles from '../customers/hpe/roles.js';
 
 const CUSTOMER = import.meta.env.VITE_CUSTOMER || 'aws';
 const CUSTOMER_MAP = {
@@ -18,6 +21,7 @@ const CUSTOMER_MAP = {
   microsoft: { config: microsoftConfig, roles: microsoftRoles },
   generic: { config: genericConfig, roles: genericRoles },
   'eplan-rittal': { config: eplanRittalConfig, roles: eplanRittalRoles },
+  hpe: { config: hpeConfig, roles: hpeRoles },
 };
 const { config, roles: ROLES_DATA } = CUSTOMER_MAP[CUSTOMER] || CUSTOMER_MAP.aws;
 
@@ -588,7 +592,8 @@ function Portal() {
 
   const roleKeys = Object.keys(ROLES_DATA);
   const currentRole = selectedRole ? ROLES_DATA[selectedRole] : null;
-  const currentJob = currentRole?.jobs[activeJob];
+  const showBuilder = Boolean(config.promptBuilder && currentRole?.builder && activeJob === 'builder');
+  const currentJob = showBuilder ? null : currentRole?.jobs[activeJob];
 
   const handleCopy = (prompt) => {
     navigator.clipboard.writeText(prompt);
@@ -1161,12 +1166,12 @@ function Portal() {
                 Welcome to your <span className="font-semibold">Enablement Portal</span>
               </h1>
               <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-                Role specific Spark™ prompts to help you<br />extract maximum value from BlueOcean
+                {config.roleLabel || 'Role'} specific Spark™ prompts to help you<br />extract maximum value from BlueOcean
               </p>
             </div>
 
             <div className="mb-8">
-              <h2 style={{ color: '#1B2559' }} className="text-lg font-semibold mb-6 text-center">Select Your Role</h2>
+              <h2 style={{ color: '#1B2559' }} className="text-lg font-semibold mb-6 text-center">Select Your {config.roleLabel || 'Role'}</h2>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 {roleKeys.map((roleKey) => {
                   const role = ROLES_DATA[roleKey];
@@ -1175,7 +1180,7 @@ function Portal() {
                       key={roleKey}
                       onClick={() => {
                         setSelectedRole(roleKey);
-                        setActiveJob(0);
+                        setActiveJob(config.promptBuilder && role.builder ? 'builder' : 0);
                       }}
                       className="group bg-white p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all text-left"
                     >
@@ -1226,6 +1231,22 @@ function Portal() {
               <div className="flex gap-8">
                 <div className="w-64 shrink-0">
                   <div className="sticky top-8">
+                    {config.promptBuilder && currentRole.builder && (
+                      <button
+                        onClick={() => setActiveJob('builder')}
+                        className={`w-full text-left px-4 py-3 rounded-lg transition-all mb-6 border ${
+                          showBuilder ? 'bg-blue-50 border-blue-200' : 'bg-white border-gray-200 hover:border-blue-300'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <SparkIcon className="w-4 h-4" />
+                          <span className="text-sm font-medium" style={{ color: showBuilder ? '#4B9FE1' : '#1B2559' }}>
+                            Prompt Builder
+                          </span>
+                        </span>
+                        <span className="text-xs text-gray-400">Build your own prompt</span>
+                      </button>
+                    )}
                     <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Workflows</h3>
                     <div className="space-y-1">
                       {currentRole.jobs.map((job, idx) => (
@@ -1268,6 +1289,10 @@ function Portal() {
                 </div>
 
                 <div className="flex-1">
+                  {showBuilder ? (
+                    <PromptBuilder roleName={selectedRole} builder={currentRole.builder} brand={config.title} />
+                  ) : (
+                  <>
                   <div className="mb-6">
                     <div className="flex items-start justify-between">
                       <div>
@@ -1354,6 +1379,8 @@ function Portal() {
                         Clear search
                       </button>
                     </div>
+                  )}
+                  </>
                   )}
                 </div>
               </div>

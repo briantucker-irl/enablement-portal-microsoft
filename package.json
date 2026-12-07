@@ -10,7 +10,9 @@
     "build": "vite build",
     "build:aws": "VITE_CUSTOMER=aws vite build",
     "build:microsoft": "VITE_CUSTOMER=microsoft vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:hpe": "VITE_CUSTOMER=hpe vite",
+    "build:hpe": "VITE_CUSTOMER=hpe vite build"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.1.2",
