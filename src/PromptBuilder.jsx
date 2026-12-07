@@ -70,10 +70,7 @@ function Choice({ active, onClick, children, dashed }) {
 const inputClass =
   'px-4 py-2.5 text-sm bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400 transition-colors';
 
-export default function PromptBuilder({ roleName, builder, brand = 'HPE', sets = [] }) {
-  const hasSets = sets.length > 0;
-  const [setIndex, setSetIndex] = useState(0);
-  const [pickedBrands, setPickedBrands] = useState([]);
+export default function PromptBuilder({ roleName, builder, brand = 'HPE' }) {
   const hasQuestions = builder.questions && builder.questions.length > 0;
   const [selection, setSelection] = useState(hasQuestions ? 0 : METRIC);
   const [fieldValue, setFieldValue] = useState('');
@@ -106,11 +103,7 @@ export default function PromptBuilder({ roleName, builder, brand = 'HPE', sets =
   const usesScope = isMetric ? type.usesScope : question.usesScope !== false;
   const usesTime = isMetric ? true : question.usesTime !== false;
 
-  const activeSet = hasSets ? sets[setIndex] : null;
-  const listBrands = (items) =>
-    items.length <= 1 ? items.join('') : items.length === 2 ? items.join(' and ') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
-  const specificBrands = hasSets ? listBrands(pickedBrands) : brands.trim();
-  const scopePhrase = scopeMode === 'full' ? 'the full competitive set' : specificBrands || '[brands to compare]';
+  const scopePhrase = scopeMode === 'full' ? 'the full competitive set' : brands.trim() || '[brands to compare]';
   const hasDates = Boolean(startDate && endDate);
   const timePhrase =
     timeMode === 'selected' ? 'over the selected date range' : hasDates ? `from ${formatRange(startDate, endDate)}` : 'from [start date] to [end date]';
@@ -140,7 +133,7 @@ export default function PromptBuilder({ roleName, builder, brand = 'HPE', sets =
 
   const missing = [];
   if (!isMetric && question.field && !fieldValue.trim()) missing.push(question.field.label.replace(/\?$/, '').toLowerCase());
-  if (usesScope && scopeMode === 'specific' && !specificBrands) missing.push('the brands to compare');
+  if (usesScope && scopeMode === 'specific' && !brands.trim()) missing.push('the brands to compare');
   if (usesTime && timeMode === 'dates' && !hasDates) missing.push('the dates');
 
   const touch = (fn) => (value) => { fn(value); setCopied(false); };
@@ -221,47 +214,7 @@ export default function PromptBuilder({ roleName, builder, brand = 'HPE', sets =
         )}
       </Step>
 
-      {hasSets && (
-        <Step number={++n} title="Which competitive set?" hint="Spark answers against the set selected in your session, so pick the one this question belongs to">
-          <div className="grid md:grid-cols-2 gap-3">
-            {sets.map((cs, idx) => (
-              <Choice key={cs.name} active={setIndex === idx} onClick={() => { setSetIndex(idx); setPickedBrands([]); setCopied(false); }}>
-                <span className="block font-medium">{cs.name}</span>
-                <span className="block text-xs text-gray-500 mt-1">{cs.brands.join(', ')}</span>
-              </Choice>
-            ))}
-          </div>
-          {usesScope && (
-            <div className="mt-5">
-              <p className="text-xs font-medium text-gray-500 mb-2">Compare HPE with</p>
-              <div className="grid md:grid-cols-2 gap-3">
-                <Choice active={scopeMode === 'full'} onClick={() => touch(setScopeMode)('full')}>Every brand in the set</Choice>
-                <Choice active={scopeMode === 'specific'} onClick={() => touch(setScopeMode)('specific')}>Specific brands from the set</Choice>
-              </div>
-              {scopeMode === 'specific' && (
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {activeSet.brands.map((b) => {
-                    const on = pickedBrands.includes(b);
-                    return (
-                      <button
-                        key={b}
-                        aria-pressed={on}
-                        onClick={() => touch(setPickedBrands)(on ? pickedBrands.filter((x) => x !== b) : [...pickedBrands, b])}
-                        className={`px-3 py-1.5 rounded-full border text-xs transition-all ${on ? 'bg-blue-50 border-blue-300' : 'border-gray-200 hover:border-blue-300'}`}
-                        style={{ color: on ? BLUE : NAVY }}
-                      >
-                        {b}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
-        </Step>
-      )}
-
-      {!hasSets && usesScope && (
+      {usesScope && (
         <Step number={++n} title="Compared with whom?" hint="Spark compares against the competitive set selected in your session">
           <div className="grid md:grid-cols-2 gap-3">
             <Choice active={scopeMode === 'full'} onClick={() => touch(setScopeMode)('full')}>The full competitive set</Choice>
@@ -334,11 +287,6 @@ export default function PromptBuilder({ roleName, builder, brand = 'HPE', sets =
       </Step>
 
       <div className="p-6 rounded-xl border" style={{ backgroundColor: 'rgba(75, 159, 225, 0.05)', borderColor: 'rgba(75, 159, 225, 0.2)' }}>
-        {hasSets && (
-          <div className="mb-4 p-3 rounded-lg border text-sm" style={{ backgroundColor: '#FFFBEB', borderColor: '#FDE68A', color: NAVY }} data-testid="set-callout">
-            <span className="font-semibold">First, in Spark:</span> select the competitive set <span className="font-semibold">{activeSet.name}</span>. Then paste the prompt.
-          </div>
-        )}
         <h3 style={{ color: BLUE }} className="text-xs font-semibold uppercase tracking-wider mb-3">Your prompt</h3>
         <p style={{ color: NAVY }} className="text-sm leading-relaxed" data-testid="built-prompt">{prompt}</p>
         <div className="flex items-center justify-between gap-4 mt-4">
@@ -353,13 +301,11 @@ export default function PromptBuilder({ roleName, builder, brand = 'HPE', sets =
             {copied ? '✓ Copied!' : 'Copy prompt'}
           </button>
         </div>
-        {(!hasSets || (usesTime && timeMode === 'dates') || (!isMetric && question.reminder)) && (
         <div className="mt-4 pt-4 border-t text-xs text-gray-600 space-y-1" style={{ borderColor: 'rgba(75, 159, 225, 0.2)' }}>
-          {!hasSets && <p><span className="font-medium" style={{ color: NAVY }}>Before you paste:</span> check that the competitive set in your Spark session is the one you want.</p>}
+          <p><span className="font-medium" style={{ color: NAVY }}>Before you paste:</span> check that Spark is on the competitive set you want. It is set in the platform, not by this prompt.</p>
           {usesTime && timeMode === 'dates' && <p>Set the same dates in Spark's date selector as well, so the session and the prompt agree.</p>}
           {!isMetric && question.reminder && <p>{question.reminder}</p>}
         </div>
-        )}
       </div>
     </div>
   );

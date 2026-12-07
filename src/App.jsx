@@ -1314,7 +1314,10 @@ function Portal() {
 
                 <div className="flex-1">
                   {showBuilder ? (
-                    <PromptBuilder roleName={selectedRole} builder={currentRole.builder} brand={config.title} sets={config.competitiveSets || []} />
+                    <>
+                      <CompetitiveSetNote sets={config.competitiveSets} defaultOpen />
+                      <PromptBuilder roleName={selectedRole} builder={currentRole.builder} brand={config.title} />
+                    </>
                   ) : showBrowse ? (
                     <>
                       <CompetitiveSetNote sets={config.competitiveSets} />
