@@ -591,6 +591,7 @@ function Portal() {
   };
 
   const roleKeys = Object.keys(ROLES_DATA);
+  const roleGroups = [...new Set(roleKeys.map((k) => ROLES_DATA[k].group || ''))];
   const currentRole = selectedRole ? ROLES_DATA[selectedRole] : null;
   const showBuilder = Boolean(config.promptBuilder && currentRole?.builder && activeJob === 'builder');
   const currentJob = showBuilder ? null : currentRole?.jobs[activeJob];
@@ -1172,15 +1173,20 @@ function Portal() {
 
             <div className="mb-8">
               <h2 style={{ color: '#1B2559' }} className="text-lg font-semibold mb-6 text-center">Select Your {config.roleLabel || 'Role'}</h2>
+              {roleGroups.map((groupName) => (
+              <div key={groupName || 'all'} className="mb-10">
+              {groupName && (
+                <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">{groupName}</h3>
+              )}
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                {roleKeys.map((roleKey) => {
+                {roleKeys.filter((k) => (ROLES_DATA[k].group || '') === groupName).map((roleKey) => {
                   const role = ROLES_DATA[roleKey];
                   return (
                     <button
                       key={roleKey}
                       onClick={() => {
                         setSelectedRole(roleKey);
-                        setActiveJob(config.promptBuilder && role.builder ? 'builder' : 0);
+                        setActiveJob(config.promptBuilder && role.builder?.featured ? 'builder' : 0);
                       }}
                       className="group bg-white p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-lg transition-all text-left"
                     >
@@ -1196,6 +1202,8 @@ function Portal() {
                   );
                 })}
               </div>
+              </div>
+              ))}
             </div>
           </div>
         )}
