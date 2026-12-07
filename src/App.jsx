@@ -4,6 +4,7 @@ import supabase from './supabaseClient.js';
 import BlueOceanHelpCenter from './HelpCenter.jsx';
 import PromptBuilder from './PromptBuilder.jsx';
 import LibraryBrowser from './LibraryBrowser.jsx';
+import CompetitiveSetNote from './CompetitiveSetNote.jsx';
 
 import awsConfig from '../customers/aws/config.js';
 import awsRoles from '../customers/aws/roles.js';
@@ -1313,11 +1314,15 @@ function Portal() {
 
                 <div className="flex-1">
                   {showBuilder ? (
-                    <PromptBuilder roleName={selectedRole} builder={currentRole.builder} brand={config.title} />
+                    <PromptBuilder roleName={selectedRole} builder={currentRole.builder} brand={config.title} sets={config.competitiveSets || []} />
                   ) : showBrowse ? (
-                    <LibraryBrowser roles={ROLES_DATA} currentRole={selectedRole} />
+                    <>
+                      <CompetitiveSetNote sets={config.competitiveSets} />
+                      <LibraryBrowser roles={ROLES_DATA} currentRole={selectedRole} />
+                    </>
                   ) : (
                   <>
+                  <CompetitiveSetNote sets={config.competitiveSets} />
                   <div className="mb-6">
                     <div className="flex items-start justify-between">
                       <div>
