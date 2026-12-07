@@ -16,7 +16,7 @@ import genericRoles from '../generic/roles.js';
 const TRAFFIC_NOTE = 'Note in your answer that traffic is a third-party estimate of US visits, updated monthly.';
 
 const FACTORS = [
-  { label: 'BlueOcean Score', phrase: 'BlueOcean Score' },
+  { label: 'BlueScore', phrase: 'BlueScore' },
   { label: 'Awareness', phrase: 'Awareness score' },
   { label: 'Trust', phrase: 'Trust score' },
   { label: 'Distinctiveness', phrase: 'Distinctiveness score' },
@@ -46,11 +46,11 @@ const hpeTeams = {
       questions: [
         {
           label: "Compare HPE's overall score with competitors",
-          ask: "How does HPE's BlueOcean Score compare with {scope} {time}?"
+          ask: "How does HPE's BlueScore compare with {scope} {time}?"
         },
         {
           label: "Find HPE's weakest and strongest factors",
-          ask: "Which BlueOcean Score factor is HPE weakest on relative to {scope} {time}, and which is it strongest on?"
+          ask: "Which BlueScore factor is HPE weakest on relative to {scope} {time}, and which is it strongest on?"
         },
         {
           label: "Understand a change in Trust",
@@ -69,8 +69,8 @@ const hpeTeams = {
           "Which brand in the full competitive set saw the largest change in news volume over the selected date range, and what drove it? Give a short answer for a competitive update."
         ],
         trackPrompts: [
-          "How does HPE's BlueOcean Score compare with the full competitive set over the selected date range? Show the results in a table for a brand strategy review, and note which brands moved most.",
-          "Which BlueOcean Score factor is HPE weakest on relative to the full competitive set over the selected date range, and which is it strongest on? Give a ranked list of the five factors for a brand strategy review."
+          "How does HPE's BlueScore compare with the full competitive set over the selected date range? Show the results in a table for a brand strategy review, and note which brands moved most.",
+          "Which BlueScore factor is HPE weakest on relative to the full competitive set over the selected date range, and which is it strongest on? Give a ranked list of the five factors for a brand strategy review."
         ]
       },
       {
